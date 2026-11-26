@@ -34,6 +34,23 @@ def markdown(table, floatfmt="{:.3f}"):
     return "\n".join(lines)
 
 
+def load_table(load):
+    summary = (
+        pd.DataFrame(load)
+        .groupby(["rps", "mode"])
+        .agg(
+            p50=("p50_ms", "median"),
+            p95=("p95_ms", "median"),
+            p99=("p99_ms", "median"),
+            achieved=("achieved_rps", "median"),
+            degraded=("degraded_share", "median"),
+            store_calls=("store_calls", "median"),
+        )
+        .reset_index()
+    )
+    return summary.rename(columns={"rps": "целевой rps", "mode": "режим", "achieved": "достигнуто rps"})
+
+
 def render_tables(
     offline,
     load,
@@ -114,34 +131,12 @@ def render_tables(
         "",
     ]
     parts += ["## Нагрузка: до и после кеширования признака", ""]
-    frame = pd.DataFrame(load)
-    summary = (
-        frame.groupby(["rps", "mode"])
-        .agg(
-            p50=("p50_ms", "median"),
-            p95=("p95_ms", "median"),
-            p99=("p99_ms", "median"),
-            achieved=("achieved_rps", "median"),
-            degraded=("degraded_share", "median"),
-            store_calls=("store_calls", "median"),
-        )
-        .reset_index()
-    )
-    parts += [
-        markdown(
-            summary.rename(
-                columns={
-                    "rps": "целевой rps",
-                    "mode": "режим",
-                    "achieved": "достигнуто rps",
-                }
-            ),
-            "{:.2f}",
-        ),
-        "",
-    ]
+    if not load:
+        parts += ["Нагрузка не запускалась (`--skip-load`).", ""]
+    else:
+        parts += [markdown(load_table(load), "{:.2f}"), ""]
     parts += ["## Окна выпуска (тень → канарейка → откат)", ""]
-    parts += [markdown(release_windows.drop(columns=[]), "{:.2f}"), ""]
+    parts += [markdown(release_windows, "{:.2f}"), ""]
     parts += ["## Немедленные сигналы по дням воспроизведения", ""]
     parts += [
         markdown(
@@ -288,8 +283,8 @@ def main():
     )
     replay_df = result["replay_df"]
     chosen_name = offline["chosen"]
-    reports = ROOT / "reports"
-    artifacts = ROOT / "artifacts"
+    reports = ROOT / "reports" / "quick" if args.quick else ROOT / "reports"
+    artifacts = reports / "artifacts" if args.quick else ROOT / "artifacts"
     sample = replay_df.reset_index().iloc[:4000]
     model_timing = benchmark.model_calls(chosen, sample)
     blob = benchmark.bundle_bytes(chosen)

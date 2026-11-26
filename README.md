@@ -28,7 +28,7 @@ python -m venv .venv
 .venv\Scripts\activate            # Windows; на Unix: source .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q               # 27 тестов, ~8 с
-python -m src.pipeline --quick --skip-load   # быстрый контрольный набор, ~30 с
+python -m src.pipeline --quick --skip-load   # быстрый контрольный набор, ~30 с, пишет в reports/quick/
 python -m src.pipeline            # полный эксперимент с нагрузкой, ~5 мин
 python -m src.serve               # HTTP-сервис на 127.0.0.1:8000
 ```
