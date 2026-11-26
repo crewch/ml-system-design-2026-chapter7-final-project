@@ -1,0 +1,252 @@
+[
+  {
+    "t": "2026-03-30 23:59:55.161087429",
+    "window": 1,
+    "from": "shadow",
+    "to": "canary",
+    "reason": "shadow_window_within_limits",
+    "day": 29,
+    "share_before": 0.0,
+    "share_after": 0.1,
+    "observations": {
+      "v1": 20000,
+      "v2": 20000
+    },
+    "limits": {
+      "v1": {
+        "n": 20000,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.9112118561790545
+      },
+      "v2": {
+        "n": 20000,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.911283101386138
+      }
+    },
+    "versions": {
+      "v1": {
+        "data": "days-0-6",
+        "model": "ridge",
+        "features": "v1"
+      },
+      "v2": {
+        "data": "days-0-13",
+        "model": "ridge",
+        "features": "v1"
+      }
+    },
+    "restored": null
+  },
+  {
+    "t": "2026-03-31 23:59:57.368072699",
+    "window": 2,
+    "from": "canary",
+    "to": "canary",
+    "reason": "window_within_limits",
+    "day": 30,
+    "share_before": 0.1,
+    "share_after": 0.5,
+    "observations": {
+      "v1": 17954,
+      "v2": 2046
+    },
+    "limits": {
+      "v1": {
+        "n": 17954,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.894712774950009
+      },
+      "v2": {
+        "n": 2046,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 5.010959252950195
+      }
+    },
+    "versions": {
+      "v1": {
+        "data": "days-0-6",
+        "model": "ridge",
+        "features": "v1"
+      },
+      "v2": {
+        "data": "days-0-13",
+        "model": "ridge",
+        "features": "v1"
+      }
+    },
+    "restored": null
+  },
+  {
+    "t": "2026-04-01 23:59:57.912809741",
+    "window": 3,
+    "from": "canary",
+    "to": "canary",
+    "reason": "window_within_limits",
+    "day": 31,
+    "share_before": 0.5,
+    "share_after": 1.0,
+    "observations": {
+      "v1": 9993,
+      "v2": 10007
+    },
+    "limits": {
+      "v1": {
+        "n": 9993,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.919370625348924
+      },
+      "v2": {
+        "n": 10007,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.928575330053189
+      }
+    },
+    "versions": {
+      "v1": {
+        "data": "days-0-6",
+        "model": "ridge",
+        "features": "v1"
+      },
+      "v2": {
+        "data": "days-0-13",
+        "model": "ridge",
+        "features": "v1"
+      }
+    },
+    "restored": null
+  },
+  {
+    "t": "2026-04-02 23:59:51.524440357",
+    "window": 4,
+    "from": "canary",
+    "to": "promoted",
+    "reason": "reached_full_share",
+    "day": 32,
+    "share_before": 1.0,
+    "share_after": 1.0,
+    "observations": {
+      "v2": 20000,
+      "v1": 0
+    },
+    "limits": {
+      "v2": {
+        "n": 20000,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.893537080536772
+      },
+      "v1": {
+        "n": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": null
+      }
+    },
+    "versions": {
+      "v1": {
+        "data": "days-0-6",
+        "model": "ridge",
+        "features": "v1"
+      },
+      "v2": {
+        "data": "days-0-13",
+        "model": "ridge",
+        "features": "v1"
+      }
+    },
+    "restored": null
+  },
+  {
+    "t": "2026-04-05 23:59:59.237341553",
+    "window": 7,
+    "from": "promoted",
+    "to": "rolled_back",
+    "reason": "two_windows:error_rate",
+    "day": 35,
+    "share_before": 1.0,
+    "share_after": 0.0,
+    "observations": {
+      "v2": 20000,
+      "v1": 0
+    },
+    "limits": {
+      "v2": {
+        "n": 20000,
+        "errors": 808,
+        "error_rate": 0.0404,
+        "p95_ms": 5.999110058286188
+      },
+      "v1": {
+        "n": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": null
+      }
+    },
+    "versions": {
+      "v1": {
+        "data": "days-0-6",
+        "model": "ridge",
+        "features": "v1"
+      },
+      "v2": {
+        "data": "days-0-13",
+        "model": "ridge",
+        "features": "v1"
+      }
+    },
+    "restored": {
+      "data": "days-0-6",
+      "model": "ridge",
+      "features": "v1"
+    }
+  },
+  {
+    "t": "2026-04-06 23:59:48.407652424",
+    "window": 8,
+    "from": "rolled_back",
+    "to": "stable",
+    "reason": "recovery_confirmed",
+    "day": 36,
+    "share_before": 0.0,
+    "share_after": 0.0,
+    "observations": {
+      "v1": 20000,
+      "v2": 0
+    },
+    "limits": {
+      "v1": {
+        "n": 20000,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": 4.908690878678828
+      },
+      "v2": {
+        "n": 0,
+        "errors": 0,
+        "error_rate": 0.0,
+        "p95_ms": null
+      }
+    },
+    "versions": {
+      "v1": {
+        "data": "days-0-6",
+        "model": "ridge",
+        "features": "v1"
+      },
+      "v2": {
+        "data": "days-0-13",
+        "model": "ridge",
+        "features": "v1"
+      }
+    },
+    "restored": null
+  }
+]

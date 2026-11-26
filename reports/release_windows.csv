@@ -1,0 +1,10 @@
+window,day,state,share,shadow_mean_abs_diff,decision,reason,n_v1,n_v2,errors_v1,errors_v2,p95_v1_ms,p95_v2_ms
+0,28,shadow,0.0,0.03917036153225071,keep,shadow_observation,20000,20000,0,0,4.9201812620838545,4.920252041228525
+1,29,shadow,0.0,0.04418741349560985,canary,shadow_window_within_limits,20000,20000,0,0,4.9112118561790545,4.911283101386138
+2,30,canary,0.1,,canary,window_within_limits,17954,2046,0,0,4.894712774950009,5.010959252950195
+3,31,canary,0.5,,canary,window_within_limits,9993,10007,0,0,4.919370625348924,4.928575330053189
+4,32,canary,1.0,,promoted,reached_full_share,0,20000,0,0,,4.893537080536772
+5,33,promoted,1.0,,keep,window_within_limits,0,20000,0,0,,4.921396789517554
+6,34,promoted,1.0,,keep,violation:error_rate,0,20000,0,795,,5.926314469758862
+7,35,promoted,1.0,,rolled_back,two_windows:error_rate,0,20000,0,808,,5.999110058286188
+8,36,rolled_back,0.0,,stable,recovery_confirmed,20000,0,0,0,4.908690878678828,

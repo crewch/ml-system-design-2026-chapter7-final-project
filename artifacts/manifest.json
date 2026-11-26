@@ -1,0 +1,189 @@
+{
+  "model": "ridge",
+  "version": {
+    "data": "days-0-13",
+    "model": "ridge",
+    "features": "v1"
+  },
+  "features": [
+    "distance_km",
+    "load",
+    "load_missing",
+    "rain",
+    "rain_missing"
+  ],
+  "pi": [
+    -4.98149396514551,
+    5.029580411637023
+  ],
+  "warehouses": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "code_version": "b7be93fca538409b",
+  "versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4"
+  },
+  "checksums": {
+    "train": {
+      "rows": 28000,
+      "sha256": "2737e8909a782fc5cac96e9e5bd0d0d9a3fb6103eb35797c0d51ad4b9bdedd39"
+    },
+    "val": {
+      "rows": 14000,
+      "sha256": "bbc2c6dc123c20cf0a1b1685ffca1b63b2b80411cc5f22bbc900ed552f60bf93"
+    },
+    "test": {
+      "rows": 14000,
+      "sha256": "9eaaec34921bc427734063fa7323608b2b47d2fd1248684bc8a5352ddb5633cf"
+    },
+    "replay": {
+      "rows": 180000,
+      "sha256": "b2e86bdc18308ae4c0c75e5629527689091504d32ab954bc02b3df876d44d319"
+    }
+  },
+  "config": {
+    "seed": 2026,
+    "start": "2026-03-01",
+    "orders_per_day": 2000,
+    "replay_orders_per_day": 20000,
+    "journal_rows": 30000,
+    "period_days": {
+      "train": 14,
+      "val": 7,
+      "test": 7,
+      "replay": 9
+    },
+    "users": 5000,
+    "warehouses": 20,
+    "regions": 10,
+    "rain_prob": 0.25,
+    "label": {
+      "intercept": 12.0,
+      "distance": 0.04,
+      "load": 18.0,
+      "rain": 6.0,
+      "noise": 3.0,
+      "min_hours": 1.0,
+      "max_hours": 168.0,
+      "report_lag_hours": [
+        1.0,
+        6.0
+      ]
+    },
+    "cohort_close_hours": 169,
+    "load": {
+      "step_sd": 0.08,
+      "arrival_mean_min": 4.0,
+      "arrival_max_min": 30.0
+    },
+    "rain_arrival_max_min": 15.0,
+    "drift": {
+      "distance_from_day": 33,
+      "distance_min": 200.0,
+      "contract_break_from_day": 32,
+      "contract_break_share": 0.15
+    },
+    "models": {
+      "ridge_alpha": 1.0,
+      "hgb": {
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15
+      },
+      "hgb_small": {
+        "max_iter": 40,
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 7
+      }
+    },
+    "select": {
+      "min_gain": 0.02
+    },
+    "eval": {
+      "bootstrap": 1000,
+      "block_hours": 6,
+      "pi": [
+        0.05,
+        0.95
+      ],
+      "calibration_days": 4,
+      "distance_bins": [
+        0,
+        100,
+        500,
+        1000
+      ]
+    },
+    "service": {
+      "p95_budget_ms": 100.0,
+      "max_inflight": 64,
+      "cache_ttl_s": 60,
+      "store_timeout_ms": 5.0
+    },
+    "load_test": {
+      "profiles_rps": [
+        20,
+        50,
+        100,
+        200,
+        400
+      ],
+      "duration_s": 3,
+      "warmup_s": 1,
+      "repeats": 3,
+      "store_latency_ms": 2.0,
+      "threads": 64
+    },
+    "release": {
+      "shadow_days": 2,
+      "canary_steps": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "window_hours": 24,
+      "min_window_requests": 1000,
+      "error_limit": 0.01,
+      "min_v2_requests": 1000,
+      "fault_days": [
+        34,
+        35
+      ],
+      "fault_error_rate": 0.04,
+      "monitor_as_of_hours": 72,
+      "psi_threshold": 0.08,
+      "ks_alpha": 0.01,
+      "drift_days": 3,
+      "latency_median_ms": 3.0,
+      "latency_sigma": 0.3,
+      "p95_limit_ms": 100.0
+    },
+    "retrain": {
+      "tolerance_mae": 0.05,
+      "gate_p95_ms": 5.0
+    }
+  }
+}
